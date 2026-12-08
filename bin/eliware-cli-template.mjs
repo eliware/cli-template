@@ -14,7 +14,7 @@ process.exitCode = runCli(process.argv.slice(2), {
   version: packageJson.version,
   commonDemo: () =>
     createCommonDemo({
-      importMeta,
+      importMeta: import.meta,
       processObj: process,
       logger,
       now: Date.now,

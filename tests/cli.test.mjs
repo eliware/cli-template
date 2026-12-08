@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { expect, test, jest } from "@jest/globals";
 import runCli from "../src/cli.mjs";
 
@@ -65,3 +66,32 @@ test.each([[[]], [["--help"]], [["--version"]], [["--unknown"]]])(
     expect(setupRuntime).not.toHaveBeenCalled();
   },
 );
+
+test("runs the documented demo through the executable", async () => {
+  const executable = fileURLToPath(new URL("../bin/eliware-cli-template.mjs", import.meta.url));
+  const originalArgv = process.argv;
+  const originalExitCode = process.exitCode;
+  const stdout = jest.spyOn(process.stdout, "write").mockImplementation(() => true);
+  const loggerOutput = jest.spyOn(console._stdout, "write").mockImplementation(() => true);
+  const log = jest.spyOn(console, "log").mockImplementation(() => {});
+
+  try {
+    process.argv = [process.execPath, executable, "--demo"];
+    process.exitCode = undefined;
+    await import(new URL("../bin/eliware-cli-template.mjs?demo-test", import.meta.url));
+
+    expect(process.exitCode).toBe(0);
+    const output = stdout.mock.calls.map(([text]) => String(text)).join("");
+    expect(output).toMatch(/Snowflake ID: \d+/u);
+    expect(output).toMatch(/Package path: .*package\.json/u);
+    expect(output).toContain('"sessionId":"[REDACTED]"');
+    expect(output).toContain('"token":"[REDACTED]"');
+    expect(output).not.toContain("template-token");
+  } finally {
+    process.argv = originalArgv;
+    process.exitCode = originalExitCode;
+    stdout.mockRestore();
+    loggerOutput.mockRestore();
+    log.mockRestore();
+  }
+});

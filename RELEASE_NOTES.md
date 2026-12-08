@@ -10,6 +10,7 @@
 - Add a `--demo` reference setup for redaction, structured injectable logging, ESM paths, process errors, signals, and Snowflake IDs.
 - Configure uncaught process error and signal handlers from the CLI launcher.
 - Keep process handlers off for informational commands and show all supported commands in usage syntax.
+- Use import.meta for ESM paths and release handlers when runtime initialization fails.
 - Exit after signal cleanup completes.
 - Migrate maintained JavaScript modules to single default exports.
 - Align the Eliware repository ID with repository map ID E-2000.
