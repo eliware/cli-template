@@ -1,0 +1,41 @@
+import { expect, test } from "@jest/globals";
+import setupRuntime from "../src/runtime.mjs";
+
+function createProcessObject() {
+  const handlers = new Map();
+  return {
+    pid: 33,
+    on(name, handler) {
+      const current = handlers.get(name) ?? [];
+      handlers.set(name, [...current, handler]);
+      return this;
+    },
+    off(name, handler) {
+      const current = handlers.get(name) ?? [];
+      handlers.set(
+        name,
+        current.filter((candidate) => candidate !== handler),
+      );
+      return this;
+    },
+    listeners(name) {
+      return handlers.get(name) ?? [];
+    },
+  };
+}
+
+test("registers uncaught error and signal handlers", async () => {
+  const processObj = createProcessObject();
+  const logger = {
+    debug: () => {},
+    warn: () => {},
+    error: () => {},
+  };
+
+  const runtime = setupRuntime({ processObj, logger });
+
+  expect(runtime.errorHandlers.ready).toBe(true);
+  expect(runtime.signalHandlers.removed).toBe(false);
+  await runtime.signalHandlers.shutdown("test");
+  runtime.errorHandlers.removeHandlers();
+});

@@ -24,13 +24,15 @@ Install Node.js 26 or later and npm 12 or later. Run `npm ci` in the repository 
 > If you do not publish the package, tell users how they can install or run the CLI from its source.
 > Replace `[ADD INSTALL LOCATION]` with the supported location.
 
-After installation, the package provides the `eliware-cli-template` command. Run `eliware-cli-template --help` to show help. Run `eliware-cli-template --version` to show the package version. Run the command with no arguments to show help.
+After installation, the package provides the `eliware-cli-template` command. Run `eliware-cli-template --help` to show help. Run `eliware-cli-template --version` to show the package version. Run `eliware-cli-template --demo` to show the Eliware Common reference setup. Run the command with no arguments to show help.
 
-The starter accepts no other arguments. An unsupported argument prints an error and returns exit code 2. Help and version commands return exit code 0.
+The starter accepts no other arguments. An unsupported argument prints an error and returns exit code 2. Help, version, and demo commands return exit code 0.
 
 ## Change command behavior
 
 The executable is `bin/eliware-cli-template.mjs`. The parser and command behavior live in `src/cli.mjs`. Tests live in `tests/cli.test.mjs`.
+
+Use `src/runtime.mjs` to configure structured logging, uncaught process error handlers, and signal cleanup. Use `src/demo.mjs` to demonstrate redaction, ESM-friendly paths, injectable logging, and Snowflake IDs. Pass process and logger dependencies to these modules rather than reading application state from shared globals.
 
 Add commands only when the derived application needs them. Document their arguments, defaults, errors, and exit codes. Add controls before a command can delete data or change external state.
 

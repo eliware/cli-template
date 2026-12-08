@@ -33,3 +33,20 @@ test("rejects extra arguments after a supported option", () => {
   expect(runCli(["--version", "extra"], { version: "9.0.0", write })).toBe(2);
   expect(write).toHaveBeenCalledWith("Unknown argument: --version");
 });
+
+test("demonstrates Eliware Common utilities", () => {
+  const write = jest.fn();
+  const commonDemo = jest.fn(() => ({
+    snowflakeId: "123",
+    packagePath: "/workspace/package.json",
+    metadata: { sessionId: "[REDACTED]", status: "ready" },
+  }));
+
+  expect(runCli(["--demo"], { version: "9.0.0", write, commonDemo })).toBe(0);
+  expect(write).toHaveBeenNthCalledWith(1, "Snowflake ID: 123");
+  expect(write).toHaveBeenNthCalledWith(2, "Package path: /workspace/package.json");
+  expect(write).toHaveBeenNthCalledWith(
+    3,
+    'Redacted metadata: {"sessionId":"[REDACTED]","status":"ready"}',
+  );
+});

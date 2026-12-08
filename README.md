@@ -2,7 +2,7 @@
 
 ## @eliware/cli-template [![npm](https://img.shields.io/npm/v/@eliware/cli-template)](https://www.npmjs.com/package/@eliware/cli-template) [![License](https://img.shields.io/github/license/eliware/cli-template)](https://github.com/eliware/cli-template/blob/main/LICENSE) [![CI](https://github.com/eliware/cli-template/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/cli-template/actions/workflows/ci.yaml)
 
-A Node.js CLI template with explicit commands, help, version, and safe execution boundaries.
+A Node.js CLI template with Eliware Common reference setup for redaction, structured logging, ESM paths, process errors, signals, and Snowflake IDs.
 
 ## Table of Contents
 
@@ -23,7 +23,7 @@ A Node.js CLI template with explicit commands, help, version, and safe execution
 
 ## Features
 
-This template starts Node.js command-line applications. Each derived application owns its behavior and operating decisions.
+This template starts Node.js command-line applications and demonstrates structured redaction, injectable logging, ESM-friendly paths, uncaught process error handlers, signal cleanup, and Snowflake IDs.
 
 ## Requirements
 
@@ -63,8 +63,8 @@ The starter has no runtime settings. It does not read environment variables or c
 
 ## Commands
 
-Run `eliware-cli-template --help` to print usage. Run `eliware-cli-template --version` to print the package version. Run the command with no arguments to print usage.
-The starter accepts no other arguments. An unsupported argument returns exit code 2. The starter does not change state.
+Run `eliware-cli-template --help` to print usage. Run `eliware-cli-template --version` to print the package version. Run `eliware-cli-template --demo` to demonstrate Eliware Common utilities. Run the command with no arguments to print usage.
+An unsupported argument returns exit code 2. Help, version, and demo commands complete successfully.
 
 ## Exit codes
 

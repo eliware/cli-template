@@ -5,6 +5,7 @@ test.each([
   [[], { type: "help" }],
   [["--help"], { type: "help" }],
   [["--version"], { type: "version" }],
+  [["--demo"], { type: "demo" }],
   [["--unknown"], { type: "unknown", argument: "--unknown" }],
   [["--version", "extra"], { type: "unknown", argument: "--version" }],
 ])("classifies arguments %j", (args, expected) => {
