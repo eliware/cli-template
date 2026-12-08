@@ -9,6 +9,7 @@
 - Add @eliware/common 17.0.0 as a runtime dependency.
 - Add a `--demo` reference setup for redaction, structured injectable logging, ESM paths, process errors, signals, and Snowflake IDs.
 - Configure uncaught process error and signal handlers from the CLI launcher.
+- Exit after signal cleanup completes.
 - Migrate maintained JavaScript modules to single default exports.
 - Align the Eliware repository ID with repository map ID E-2000.
 

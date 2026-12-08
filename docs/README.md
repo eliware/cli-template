@@ -32,7 +32,7 @@ The starter accepts no other arguments. An unsupported argument prints an error 
 
 The executable is `bin/eliware-cli-template.mjs`. The parser and command behavior live in `src/cli.mjs`. Tests live in `tests/cli.test.mjs`.
 
-Use `src/runtime.mjs` to configure structured logging, uncaught process error handlers, and signal cleanup. Use `src/demo.mjs` to demonstrate redaction, ESM-friendly paths, injectable logging, and Snowflake IDs. Pass process and logger dependencies to these modules rather than reading application state from shared globals.
+Use `src/runtime.mjs` to configure structured logging, uncaught process error handlers, and signal cleanup. Signal cleanup removes error handlers and exits after cleanup completes. Use `src/demo.mjs` to demonstrate redaction, ESM-friendly paths, injectable logging, and Snowflake IDs. Pass process and logger dependencies to these modules rather than reading application state from shared globals.
 
 Add commands only when the derived application needs them. Document their arguments, defaults, errors, and exit codes. Add controls before a command can delete data or change external state.
 

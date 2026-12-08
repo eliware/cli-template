@@ -3,8 +3,10 @@ import setupRuntime from "../src/runtime.mjs";
 
 function createProcessObject() {
   const handlers = new Map();
+  const exits = [];
   return {
     pid: 33,
+    exits,
     on(name, handler) {
       const current = handlers.get(name) ?? [];
       handlers.set(name, [...current, handler]);
@@ -21,6 +23,9 @@ function createProcessObject() {
     listeners(name) {
       return handlers.get(name) ?? [];
     },
+    exit(code) {
+      exits.push(code);
+    },
   };
 }
 
@@ -36,6 +41,9 @@ test("registers uncaught error and signal handlers", async () => {
 
   expect(runtime.errorHandlers.ready).toBe(true);
   expect(runtime.signalHandlers.removed).toBe(false);
-  await runtime.signalHandlers.shutdown("test");
+  await processObj.listeners("SIGINT")[0]();
+  expect(processObj.exits).toEqual([0]);
+  expect(runtime.errorHandlers.removed).toBe(true);
+  runtime.signalHandlers.removeHandlers();
   runtime.errorHandlers.removeHandlers();
 });
