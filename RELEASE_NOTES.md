@@ -2,19 +2,26 @@
 
 ## 17.0.0 — 2026-12-08
 
+### Added
+
+- Add `@eliware/common` as a runtime dependency.
+- Add `--demo` to show redaction, structured injectable logging, ESM paths, process errors, signals, and Snowflake IDs.
+
 ### Changed
 
-- Update the package version to 17.0.0.
-- Upgrade @eliware/test to version 17.0.0 and refresh its dependencies.
-- Add @eliware/common 17.0.0 as a runtime dependency.
-- Add a `--demo` reference setup for redaction, structured injectable logging, ESM paths, process errors, signals, and Snowflake IDs.
-- Configure uncaught process error and signal handlers from the CLI launcher.
-- Keep process handlers off for informational commands and show all supported commands in usage syntax.
-- Use import.meta for ESM paths and release handlers when runtime initialization fails.
-- Expand the CLI guide with command behavior, Common examples, runtime lifecycle, testing, and publishing details.
-- Exit after signal cleanup completes.
-- Migrate maintained JavaScript modules to single default exports.
-- Align the Eliware repository ID with repository map ID E-2000.
+- Update package description and keywords to match the Common reference features.
+- Expand the CLI guide with command behavior, runtime lifecycle, API examples, testing, and npm publishing.
+- Include only `.env.example` files as environment examples.
+
+### Fixed
+
+- Keep process handlers off for help, version, and invalid-argument commands.
+- Remove runtime handlers after the demo and exit after signal cleanup.
+- Remove error handlers if signal-handler setup fails.
+
+### Migration
+
+- Convert application modules to single default exports and update their imports.
 
 ## 15.0.1 — 2026-10-26
 
