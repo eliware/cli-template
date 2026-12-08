@@ -11,6 +11,7 @@
 - Configure uncaught process error and signal handlers from the CLI launcher.
 - Keep process handlers off for informational commands and show all supported commands in usage syntax.
 - Use import.meta for ESM paths and release handlers when runtime initialization fails.
+- Expand the CLI guide with command behavior, Common examples, runtime lifecycle, testing, and publishing details.
 - Exit after signal cleanup completes.
 - Migrate maintained JavaScript modules to single default exports.
 - Align the Eliware repository ID with repository map ID E-2000.

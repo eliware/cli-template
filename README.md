@@ -36,7 +36,7 @@ Run `npm ci` from the repository root.
 
 ## Usage
 
-Follow this README and the [user guide](docs/README.md). Read [release notes](RELEASE_NOTES.md) for release history.
+Follow this README and the [CLI guide](docs/cli-guide.md). Browse the [documentation index](docs/README.md) and [release notes](RELEASE_NOTES.md).
 
 ## Development
 
@@ -60,17 +60,19 @@ Use only approved secret stores for secret values.
 ## Configuration
 
 The starter has no runtime settings. It does not read environment variables or configuration files.
+Its JSON logger settings are defined in the executable as reference code.
 
 ## Commands
 
-Run `eliware-cli-template --help` to print usage. Run `eliware-cli-template --version` to print the package version. Run `eliware-cli-template --demo` to demonstrate Eliware Common utilities. Run the command with no arguments to print usage.
-An unsupported argument returns exit code 2. Help, version, and demo commands complete successfully.
+From the repository root, run `node bin/eliware-cli-template.mjs --help`, `node bin/eliware-cli-template.mjs --version`, or `node bin/eliware-cli-template.mjs --demo`.
+After installing or linking the package, use the `eliware-cli-template` command with the same options. No arguments print usage.
+Use one option at a time. Unsupported arguments print an error and return exit code 2.
 
 ## Exit codes
 
 | Code | Meaning                                       |
 | ---- | --------------------------------------------- |
-| `0`  | Help, version, or usage completed.            |
+| `0`  | Help, version, usage, or demo completed.      |
 | `2`  | The command received an unsupported argument. |
 
 ## Support
