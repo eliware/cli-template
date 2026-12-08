@@ -6,7 +6,10 @@ test("writes the command usage", () => {
 
   writeHelp(write);
 
-  expect(write).toHaveBeenNthCalledWith(1, "Usage: eliware-cli-template [--help] [--version]");
+  expect(write).toHaveBeenNthCalledWith(
+    1,
+    "Usage: eliware-cli-template [--help | --version | --demo]",
+  );
   expect(write).toHaveBeenNthCalledWith(2, "Print command help or the package version.");
   expect(write).toHaveBeenNthCalledWith(3, "--help     Print this help.");
   expect(write).toHaveBeenNthCalledWith(4, "--version  Print the package version.");

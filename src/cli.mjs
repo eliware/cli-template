@@ -5,7 +5,7 @@ import createCommonDemo from "./demo.mjs";
 
 export default function runCli(
   args,
-  { version, write = console.log, commonDemo = createCommonDemo },
+  { version, write = console.log, commonDemo = createCommonDemo, setupRuntime },
 ) {
   const parsed = parseArguments(args);
   if (parsed.type === "help") {
@@ -17,11 +17,16 @@ export default function runCli(
     return 0;
   }
   if (parsed.type === "demo") {
-    const demo = commonDemo();
-    write(`Snowflake ID: ${demo.snowflakeId}`);
-    write(`Package path: ${demo.packagePath}`);
-    write(`Redacted metadata: ${JSON.stringify(demo.metadata)}`);
-    return 0;
+    const runtime = setupRuntime?.();
+    try {
+      const demo = commonDemo();
+      write(`Snowflake ID: ${demo.snowflakeId}`);
+      write(`Package path: ${demo.packagePath}`);
+      write(`Redacted metadata: ${JSON.stringify(demo.metadata)}`);
+      return 0;
+    } finally {
+      runtime?.removeHandlers();
+    }
   }
 
   reportUnknownArgument(parsed.argument, write);

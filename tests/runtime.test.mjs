@@ -44,6 +44,5 @@ test("registers uncaught error and signal handlers", async () => {
   await processObj.listeners("SIGINT")[0]();
   expect(processObj.exits).toEqual([0]);
   expect(runtime.errorHandlers.removed).toBe(true);
-  runtime.signalHandlers.removeHandlers();
-  runtime.errorHandlers.removeHandlers();
+  runtime.removeHandlers();
 });

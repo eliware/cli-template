@@ -10,8 +10,6 @@ const logger = createLogger({
   timestamp: true,
   keys: ["sessionId", "token"],
 });
-setupRuntime({ processObj: process, logger });
-
 process.exitCode = runCli(process.argv.slice(2), {
   version: packageJson.version,
   commonDemo: () =>
@@ -21,5 +19,6 @@ process.exitCode = runCli(process.argv.slice(2), {
       logger,
       now: Date.now,
     }),
+  setupRuntime: () => setupRuntime({ processObj: process, logger }),
   write: (text) => process.stdout.write(`${text}\n`),
 });

@@ -10,5 +10,12 @@ export default function setupRuntime({ processObj, logger }) {
     },
   });
 
-  return { errorHandlers, signalHandlers };
+  return {
+    errorHandlers,
+    signalHandlers,
+    removeHandlers() {
+      signalHandlers.removeHandlers();
+      errorHandlers.removeHandlers();
+    },
+  };
 }

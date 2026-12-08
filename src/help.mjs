@@ -1,5 +1,5 @@
 export default function writeHelp(write) {
-  write("Usage: eliware-cli-template [--help] [--version]");
+  write("Usage: eliware-cli-template [--help | --version | --demo]");
   write("Print command help or the package version.");
   write("--help     Print this help.");
   write("--version  Print the package version.");
