@@ -1,5 +1,14 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-08
+
+### Changed
+
+- Update the package version to 17.0.0.
+- Upgrade @eliware/test to version 17.0.0 and refresh its dependencies.
+- Migrate maintained JavaScript modules to single default exports.
+- Align the Eliware repository ID with repository map ID E-2000.
+
 ## 15.0.1 — 2026-10-26
 
 ### Changed
