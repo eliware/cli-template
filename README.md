@@ -2,7 +2,7 @@
 
 ## @eliware/cli-template [![npm](https://img.shields.io/npm/v/@eliware/cli-template)](https://www.npmjs.com/package/@eliware/cli-template) [![License](https://img.shields.io/github/license/eliware/cli-template)](https://github.com/eliware/cli-template/blob/main/LICENSE) [![CI](https://github.com/eliware/cli-template/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/cli-template/actions/workflows/ci.yaml)
 
-A Node.js CLI template with Eliware Common reference setup for redaction, structured logging, ESM paths, process errors, signals, and Snowflake IDs.
+Node.js CLI template with examples for logging, redaction, paths, process handling, and Snowflake IDs.
 
 ## Table of Contents
 

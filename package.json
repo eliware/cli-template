@@ -1,19 +1,16 @@
 {
   "name": "@eliware/cli-template",
-  "version": "17.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A Node.js CLI template with Eliware Common reference setup for redaction, structured logging, ESM paths, process errors, signals, and Snowflake IDs.",
+  "description": "Node.js CLI template with examples for logging, redaction, paths, process handling, and Snowflake IDs.",
   "keywords": [
     "cli-template",
-    "cli",
-    "nodejs",
-    "starter",
-    "template",
-    "redaction",
-    "logging",
     "esm",
-    "signals",
-    "snowflake"
+    "logging",
+    "nodejs",
+    "process-handling",
+    "redaction",
+    "snowflake-ids"
   ],
   "private": false,
   "publishConfig": {
@@ -47,10 +44,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0"
+    "@eliware/common": "^19.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0"
+    "@eliware/test": "^19.0.0"
   },
   "jest": {
     "testEnvironment": "node",
