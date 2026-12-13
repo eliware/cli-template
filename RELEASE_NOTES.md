@@ -7,6 +7,7 @@
 - Upgrade `@eliware/common` and `@eliware/test` to version 19.0.0.
 - Set the package and repository directives to version 19.0.0.
 - Update the package description and keywords to match the audited repository metadata.
+- Run both runtime handler removals and expose failed registrations for retry.
 
 ## 17.0.0 — 2026-12-08
 

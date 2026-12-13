@@ -54,7 +54,8 @@ For example, `--version extra` reports `Unknown argument: --version`.
 The demo writes two structured log records and three result lines to standard output.
 It uses placeholder values and redacts sensitive metadata before logging.
 It writes no files and makes no network requests.
-During the demo, it registers error and signal handlers, then removes them when the demo finishes.
+During the demo, it registers error and signal handlers, then attempts to remove both groups when the demo finishes.
+If cleanup fails, call `removeHandlers()` on the error's `registration` property to retry.
 On a handled signal, cleanup runs before the process exits with code `0`.
 
 ## Eliware Common reference
