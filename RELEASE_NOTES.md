@@ -4,9 +4,7 @@
 
 ### Changed
 
-- Update `@eliware/common` to version 19.2.0.
-- Update `@eliware/test` to version 19.2.0.
-- Limit the `glob` and `minimatch` overrides to the test dependency.
+- Update the `@eliware/common` runtime dependency to version 19.2.0.
 
 ## 19.0.0 — 2026-12-12
 
