@@ -82,6 +82,9 @@ test("runs the documented demo through the executable", async () => {
 
     expect(process.exitCode).toBe(0);
     const output = stdout.mock.calls.map(([text]) => String(text)).join("");
+    const logs = loggerOutput.mock.calls.map(([text]) => String(text)).join("");
+    expect(logs).toContain("Eliware Common demo initialized");
+    expect(logs).toContain("Snowflake generator created");
     expect(output).toMatch(/Snowflake ID: \d+/u);
     expect(output).toMatch(/Package path: .*package\.json/u);
     expect(output).toContain('"sessionId":"[REDACTED]"');
