@@ -1,4 +1,4 @@
-version: "21.0"
+version: "22.0"
 description: Repository-specific guidance for the Eliware CLI template.
 directives:
   - id: E-2000.0
