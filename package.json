@@ -1,6 +1,6 @@
 {
   "name": "@eliware/cli-template",
-  "version": "23.0.0",
+  "version": "24.0.0",
   "type": "module",
   "description": "Node.js CLI template with examples for logging, redaction, paths, process handling, and Snowflake IDs.",
   "keywords": [
@@ -44,10 +44,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^23.0.0"
+    "@eliware/common": "^24.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^23.0.0"
+    "@eliware/test": "^24.0.0"
   },
   "jest": {
     "testEnvironment": "node",
