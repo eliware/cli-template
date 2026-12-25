@@ -12,7 +12,7 @@ export default function createCommonDemo({ importMeta, processObj, logger, now }
     ),
   );
   const structuredLogger = logger.child({ application: "eliware-cli-template" });
-  structuredLogger.info("Eliware Common demo initialized", metadata);
+  structuredLogger.info("eliware common demo initialized", metadata);
 
   const snowflake = createSnowflakeGenerator({
     workerId: 1,

@@ -1,6 +1,6 @@
 # CLI guide
 
-This guide explains the template command and its Eliware Common examples.
+This guide explains the template command and its eliware common examples.
 Use it as a starting point for documentation in a derived CLI.
 
 > After creating a repository from this template, replace this guide with documentation for that CLI.
@@ -8,7 +8,7 @@ Use it as a starting point for documentation in a derived CLI.
 ## Create a CLI
 
 1. Create a repository from this template.
-2. Set the package name, description, URLs, keywords, and assigned Eliware ID.
+2. Set the package name, description, URLs, keywords, and assigned eliware ID.
 3. Replace the sample command behavior and update its tests.
 4. Keep each implementation module focused on one responsibility.
 5. Document every command, option, argument, default, error, and exit code.
@@ -17,8 +17,8 @@ Use it as a starting point for documentation in a derived CLI.
 ## Requirements and installation
 
 Use Node.js 26 or later and npm 12 or later.
-CI tests on Ubuntu Linux with Node.js 26.
-Other operating systems are compatibility targets, not CI-tested platforms.
+CI tests the CLI on Ubuntu Linux with Node.js 26.
+Enterprise Linux is the only supported platform.
 
 Clone or create the repository from the template, then run `npm ci` at its root.
 The package is not currently available from the public npm registry.
@@ -58,7 +58,7 @@ During the demo, it registers error and signal handlers, then attempts to remove
 If cleanup fails, call `removeHandlers()` on the error's `registration` property to retry.
 On a handled signal, cleanup runs before the process exits with code `0`.
 
-## Eliware Common reference
+## eliware common reference
 
 The package depends on `@eliware/common`.
 These examples follow the code in `src/demo.mjs` and `src/runtime.mjs`.

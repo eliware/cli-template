@@ -46,4 +46,4 @@ Run the full `npm test` suite for final validation before a commit.
 
 Keep `--help` and `--version` read-only.
 Document each command, argument, default, error, and exit code.
-Keep `--demo` as a safe reference for Eliware Common integrations.
+Keep `--demo` as a safe reference for eliware common integrations.

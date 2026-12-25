@@ -33,5 +33,5 @@ test("demonstrates redaction, logging, paths, and Snowflake generation", () => {
   expect(logger.child).toHaveBeenCalledWith({
     application: "eliware-cli-template",
   });
-  expect(child.info).toHaveBeenCalledWith("Eliware Common demo initialized", demo.metadata);
+  expect(child.info).toHaveBeenCalledWith("eliware common demo initialized", demo.metadata);
 });

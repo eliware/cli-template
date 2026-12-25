@@ -1,5 +1,13 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to version 26.0.0.
+- Use lowercase names for eliware projects in reader-facing prose.
+- Remove the retired Knit `dev` target and use empty deployment lists for push and tag events.
+
 ## 24.0.0 — 2026-12-20
 
 ### Changed
@@ -82,7 +90,7 @@
 
 ### Changed
 
-- Align package metadata, repository guidance, CLI documentation, and specifications with Eliware Test v15.
+- Align package metadata, repository guidance, CLI documentation, and specifications with eliware test v15.
 - Upgrade @eliware/test to version 15 and refresh its dependencies.
 - Remove @eliware/common because maintained code does not import it.
 - Split CLI argument parsing, help output, and error reporting into focused modules with dedicated tests.
