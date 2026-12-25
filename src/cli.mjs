@@ -2,6 +2,7 @@ import parseArguments from "./arguments.mjs";
 import reportUnknownArgument from "./errors.mjs";
 import writeHelp from "./help.mjs";
 import createCommonDemo from "./demo.mjs";
+import writeDemoOutput from "./demo/output.mjs";
 
 export default function runCli(
   args,
@@ -20,9 +21,7 @@ export default function runCli(
     const runtime = setupRuntime?.();
     try {
       const demo = commonDemo();
-      write(`Snowflake ID: ${demo.snowflakeId}`);
-      write(`Package path: ${demo.packagePath}`);
-      write(`Redacted metadata: ${JSON.stringify(demo.metadata)}`);
+      writeDemoOutput(demo, write);
       return 0;
     } finally {
       runtime?.removeHandlers();

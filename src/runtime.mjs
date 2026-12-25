@@ -1,25 +1,6 @@
 import { registerHandlers, registerSignals } from "@eliware/common";
-
-function createCleanupError(errors, message, registration, cause = errors[0]) {
-  const error = new AggregateError(errors, message, { cause });
-  error.registration = registration;
-  return error;
-}
-
-function removeRegistrations(registrations, message, registration) {
-  const errors = [];
-  for (const removeHandlers of registrations) {
-    try {
-      removeHandlers();
-    } catch (error) {
-      errors.push(error);
-    }
-  }
-  if (errors.length === 1) {
-    throw createCleanupError(errors, message, registration, errors[0]);
-  }
-  if (errors.length > 1) throw createCleanupError(errors, message, registration);
-}
+import removeRegistrations from "./runtime/cleanup.mjs";
+import rollbackSetup from "./runtime/rollback.mjs";
 
 export default function setupRuntime({ processObj, logger }) {
   const errorHandlers = registerHandlers({ processObj, log: logger });
@@ -33,30 +14,7 @@ export default function setupRuntime({ processObj, logger }) {
       },
     });
   } catch (error) {
-    try {
-      errorHandlers.removeHandlers();
-    } catch (cleanupError) {
-      const registrations = [errorHandlers];
-      if (typeof error?.registration?.removeHandlers === "function") {
-        registrations.push(error.registration);
-      }
-      const retry = {
-        removeHandlers() {
-          removeRegistrations(
-            registrations.map((registration) => () => registration.removeHandlers()),
-            "Runtime setup cleanup failed again.",
-            retry,
-          );
-        },
-      };
-      throw createCleanupError(
-        [error, cleanupError],
-        "Runtime setup failed and error-handler cleanup also failed.",
-        retry,
-        error,
-      );
-    }
-    throw error;
+    rollbackSetup(error, errorHandlers);
   }
 
   const runtime = {
