@@ -5,8 +5,9 @@
 ### Changed
 
 - Update `@eliware/common` and `@eliware/test` to version 26.0.0.
-- Use lowercase names for eliware projects in reader-facing prose.
-- Remove the retired Knit `dev` target and use empty deployment lists for push and tag events.
+- Clarify that Enterprise Linux is the only supported platform and expand CLI guidance.
+- Use lowercase eliware project names in CLI help, demo output, and documentation.
+- Remove the retired `dev` target and keep push and `v*` tag events notification-only.
 
 ## 24.0.0 — 2026-12-20
 
@@ -65,7 +66,7 @@
 
 ### Changed
 
-- Update package description and keywords to match the Common reference features.
+- Update package description and keywords to match the `@eliware/common` reference features.
 - Expand the CLI guide with command behavior, runtime lifecycle, API examples, testing, and npm publishing.
 - Include only `.env.example` files as environment examples.
 
@@ -100,7 +101,7 @@
 - Add an npm install command placeholder and instructions for private or unpublished packages.
 - Replace the legacy publish workflow with the canonical npm workflow and verify release tags against package versions.
 - Update CI to use checkout v7 and fetch full Git history for release checks.
-- Align GitHub and Knit workflows with shared deployment commands.
+- Align GitHub and `@eliware/knit` workflows with shared deployment commands.
 - Add focused test commands and document final aggregate validation.
 - Add package files and metadata required for npm package validation.
 

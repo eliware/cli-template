@@ -1,6 +1,6 @@
 # CLI guide
 
-This guide explains the template command and its eliware common examples.
+This guide explains the template command and its `@eliware/common` examples.
 Use it as a starting point for documentation in a derived CLI.
 
 > After creating a repository from this template, replace this guide with documentation for that CLI.
@@ -17,7 +17,7 @@ Use it as a starting point for documentation in a derived CLI.
 ## Requirements and installation
 
 Use Node.js 26 or later and npm 12 or later.
-CI tests the CLI on Ubuntu Linux with Node.js 26.
+The CI job runs on Ubuntu Linux with Node.js 26.
 Enterprise Linux is the only supported platform.
 
 Clone or create the repository from the template, then run `npm ci` at its root.
@@ -58,11 +58,11 @@ During the demo, it registers error and signal handlers, then attempts to remove
 If cleanup fails, call `removeHandlers()` on the error's `registration` property to retry.
 On a handled signal, cleanup runs before the process exits with code `0`.
 
-## eliware common reference
+## `@eliware/common` reference
 
 The package depends on `@eliware/common`.
-These examples follow the code in `src/demo.mjs` and `src/runtime.mjs`.
-Read the [Common API guide](https://github.com/eliware/common/blob/main/docs/README.md) for full API contracts.
+These examples follow `src/demo.mjs` and its `src/demo/` and `src/runtime/` modules.
+Read the [`@eliware/common` API guide](https://github.com/eliware/common/blob/main/docs/README.md) for full API contracts.
 
 ### Redaction and structured logging
 
@@ -94,7 +94,7 @@ A redacted log does not authorize exposing private data.
 
 ### ESM-friendly paths
 
-Use the Common path helpers with `import.meta` to resolve paths relative to the current module.
+Use the `@eliware/common` path helpers with `import.meta` to resolve paths relative to the current module.
 The helpers use native Node.js path behavior and do not access the filesystem.
 
 ```js
@@ -157,14 +157,21 @@ Snowflake IDs expose timing and identity information, so they are not secrets or
 
 ## Code and tests
 
-| Location                       | Responsibility                                                   |
-| ------------------------------ | ---------------------------------------------------------------- |
-| `bin/eliware-cli-template.mjs` | Connect package metadata and dependencies to the command.        |
-| `src/arguments.mjs`            | Classify supported arguments.                                    |
-| `src/cli.mjs`                  | Run the selected command.                                        |
-| `src/demo.mjs`                 | Demonstrate Common redaction, logging, paths, and ID generation. |
-| `src/runtime.mjs`              | Set up and clean up process error and signal handlers.           |
-| `tests/`                       | Verify each source module and the executable demo.               |
+| Location                          | Responsibility                                                            |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| `bin/eliware-cli-template.mjs`    | Connect package metadata and dependencies to the command.                 |
+| `src/arguments.mjs`               | Classify supported arguments.                                             |
+| `src/cli.mjs`                     | Run the selected command.                                                 |
+| `src/demo.mjs`                    | Demonstrate `@eliware/common` logging, paths, redaction, and ID creation. |
+| `src/demo/output.mjs`             | Print the demo result lines.                                              |
+| `src/runtime.mjs`                 | Manage process error and signal handlers.                                 |
+| `src/runtime/cleanup.mjs`         | Remove registered handlers and report cleanup failures.                   |
+| `src/runtime/rollback.mjs`        | Attach cleanup retries to setup failure errors.                           |
+| `tests/cli.test.mjs`              | Check command behavior and the executable demo.                           |
+| `tests/demo/output.test.mjs`      | Check demo result formatting.                                             |
+| `tests/runtime.test.mjs`          | Check runtime setup and cleanup behavior.                                 |
+| `tests/runtime/cleanup.test.mjs`  | Check handler removal failures.                                           |
+| `tests/runtime/rollback.test.mjs` | Check setup rollback and retry behavior.                                  |
 
 Run one focused test during development:
 
@@ -176,6 +183,12 @@ Run multiple focused tests:
 
 ```text
 npm test -- tests/cli.test.mjs tests/runtime.test.mjs
+```
+
+Run focused tests for demo output and runtime failure handling:
+
+```text
+npm test -- tests/demo/output.test.mjs tests/runtime/cleanup.test.mjs tests/runtime/rollback.test.mjs
 ```
 
 Run `npm test` for aggregate tests, lint, formatting, dependency, package, and profile checks.
