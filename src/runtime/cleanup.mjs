@@ -18,6 +18,5 @@ export default function removeRegistrations(
       errors.push(error);
     }
   }
-  if (errors.length === 1) throw createCleanupError(errors, message, registration, cause);
-  if (errors.length > 1) throw createCleanupError(errors, message, registration, cause);
+  if (errors.length > 0) throw createCleanupError(errors, message, registration, cause);
 }
